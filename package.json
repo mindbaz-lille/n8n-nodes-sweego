@@ -1,0 +1,68 @@
+{
+	"name": "n8n-nodes-sweego",
+	"version": "0.1.1",
+	"description": "n8n community node for Sweego - send emails and SMS, react to delivery events and search message logs",
+	"keywords": [
+		"n8n-community-node-package",
+		"sweego",
+		"email",
+		"sms"
+	],
+	"license": "MIT",
+	"homepage": "https://www.sweego.io",
+	"author": {
+		"name": "Mindbaz",
+		"email": "integration@mindbaz.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mindbaz-lille/n8n-nodes-sweego.git"
+	},
+	"bugs": {
+		"url": "https://github.com/mindbaz-lille/n8n-nodes-sweego/issues"
+	},
+	"engines": {
+		"node": ">=20.15"
+	},
+	"main": "index.js",
+	"scripts": {
+		"build": "npx rimraf dist && tsc && gulp build:icons",
+		"dev": "tsc --watch",
+		"test": "jest",
+		"test:coverage": "jest --coverage",
+		"format": "prettier nodes credentials --write",
+		"lint": "eslint nodes credentials package.json",
+		"lintfix": "eslint nodes credentials package.json --fix",
+		"prepublishOnly": "npm run build && npm run lint"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/SweegoApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Sweego/Sweego.node.js",
+			"dist/nodes/SweegoTrigger/SweegoTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@types/jest": "^29.5.14",
+		"@types/node": "^20.19.43",
+		"@typescript-eslint/parser": "^7.15.0",
+		"eslint": "^8.57.0",
+		"eslint-plugin-n8n-nodes-base": "^1.16.1",
+		"gulp": "^5.0.0",
+		"jest": "^29.7.0",
+		"jsonc-eslint-parser": "^2.4.2",
+		"prettier": "^3.3.2",
+		"rimraf": "^5.0.7",
+		"ts-jest": "^29.2.0",
+		"typescript": "^5.5.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
