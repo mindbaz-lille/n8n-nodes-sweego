@@ -43,14 +43,14 @@ The node can also be used as an AI agent tool. For any other Sweego route, use t
 Starts a workflow when a Sweego event occurs. Registration is **automatic**: on activation the node creates a webhook in your Sweego account through the Sweego webhook API, and removes it on deactivation.
 
 1. Add a **Sweego Trigger** node and set the credential.
-2. Choose the **Channel** (email or SMS) and the **Events** to watch. For email, you can restrict the trigger to some of your verified **Domains** (all of them when empty).
+2. Choose the **Channel** (email or SMS) and the **Events** to watch. For email, you can restrict the trigger to some of your verified domains with **Options > Domains** (all of them by default).
 3. Activate the workflow.
 
 Notes:
 
 - Your n8n instance must be reachable from the internet for Sweego to deliver the events. If your endpoint is unavailable, Sweego retries every 5 minutes, up to 20 attempts.
 - Email open and click events can arrive up to 10 minutes late and require tracking to be enabled on the sending domain in Sweego. SMS events are delivered instantly.
-- **Verify Signature** (on by default) checks the HMAC-SHA256 signature of each event with the secret of the webhook, and rejects the events that do not match with a `401`.
+- **Options > Verify Signature** (on by default) checks the HMAC-SHA256 signature of each event with the secret of the webhook, and rejects the events that do not match with a `401`.
 - Each event outputs the raw payload, e.g. for an email:
 
 ```json

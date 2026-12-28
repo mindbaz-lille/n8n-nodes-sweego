@@ -133,7 +133,7 @@ describe('SweegoTrigger - checkExists', () => {
 describe('SweegoTrigger - create', () => {
 	it('registers an email webhook with the events and the domains', async () => {
 		const { ctx, httpRequestWithAuthentication, staticData } = createHookMock({
-			params: { channel: 'email', events: ['1', 2], domains: ['d-1'] },
+			params: { channel: 'email', events: ['1', 2], options: { domains: ['d-1'] } },
 			httpImpl: () => ({ uuid: 'w-9' }),
 		});
 
@@ -288,7 +288,7 @@ describe('SweegoTrigger - webhook', () => {
 	it('outputs the payload without any check when verification is off', async () => {
 		const { ctx, httpRequestWithAuthentication } = createWebhookMock({
 			body: payload,
-			params: { verifySignature: false },
+			params: { options: { verifySignature: false } },
 		});
 
 		const result = await node.webhook.call(ctx as any);

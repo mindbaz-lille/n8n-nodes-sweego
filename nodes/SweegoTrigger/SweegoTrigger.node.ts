@@ -138,27 +138,36 @@ export class SweegoTrigger implements INodeType {
 				description: 'Email open and click events can arrive up to 10 minutes late. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 			},
 			{
-				displayName: 'Domain Names or IDs',
-				name: 'domains',
-				type: 'multiOptions',
-				typeOptions: {
-					loadOptionsMethod: 'getDomains',
-				},
-				default: [],
-				displayOptions: {
-					show: {
-						channel: ['email'],
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
+				options: [
+					{
+						displayName: 'Domain Names or IDs',
+						name: 'domains',
+						type: 'multiOptions',
+						typeOptions: {
+							loadOptionsMethod: 'getDomains',
+						},
+						default: [],
+						displayOptions: {
+							show: {
+								'/channel': ['email'],
+							},
+						},
+						description: 'Only watch these verified sending domains, all of them when empty. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 					},
-				},
-				description: 'Only watch these verified sending domains, all of them when empty. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-			},
-			{
-				displayName: 'Verify Signature',
-				name: 'verifySignature',
-				type: 'boolean',
-				default: true,
-				description:
-					'Whether to check the Sweego signature of each event and reject the ones that do not match',
+					{
+						displayName: 'Verify Signature',
+						name: 'verifySignature',
+						type: 'boolean',
+						default: true,
+						description:
+							'Whether to check the Sweego signature of each event and reject the ones that do not match',
+					},
+				],
 			},
 		],
 	};
@@ -245,7 +254,8 @@ export class SweegoTrigger implements INodeType {
 
 				// The API requires the domain list for emails; empty means all domains.
 				if (channel === 'email') {
-					event.domain_uuids = this.getNodeParameter('domains', []) as string[];
+					const options = this.getNodeParameter('options', {}) as IDataObject;
+					event.domain_uuids = (options.domains as string[] | undefined) ?? [];
 				}
 
 				const response = await sweegoClientRequest.call(this, 'POST', '/webhooks', {
@@ -271,8 +281,10 @@ export class SweegoTrigger implements INodeType {
 
 	async webhook(this: IWebhookFunctions): Promise<IWebhookResponseData> {
 		const body = this.getBodyData() as IDataObject;
+		const options = this.getNodeParameter('options', {}) as IDataObject;
 
-		if (this.getNodeParameter('verifySignature', true) as boolean) {
+		// On unless explicitly turned off in the options.
+		if (options.verifySignature !== false) {
 			const headers = this.getHeaderData();
 			const rawBody = (this.getRequestObject() as unknown as { rawBody?: Buffer }).rawBody;
 			const webhookData = this.getWorkflowStaticData('node');

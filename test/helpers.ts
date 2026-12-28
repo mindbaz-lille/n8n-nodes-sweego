@@ -71,7 +71,7 @@ interface HookMockOptions {
 /** Build a mock IHookFunctions for the trigger webhook lifecycle. */
 export function createHookMock(options: HookMockOptions = {}) {
 	const {
-		params = { channel: 'email', events: [1, 2], domains: [] },
+		params = { channel: 'email', events: [1, 2], options: {} },
 		credentials = DEFAULT_CREDENTIALS,
 		staticData = {},
 		webhookUrl = 'https://n8n.example.com/webhook/abc',
