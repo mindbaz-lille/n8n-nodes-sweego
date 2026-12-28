@@ -15,7 +15,7 @@ Follow the [community nodes installation guide](https://docs.n8n.io/integrations
 **Sweego API** — authenticate with:
 
 - **API Key**: sent in the `Api-Key` header on every request. Create it in your Sweego portal, from **Home > Email > Continue to credentials** (or the drop-down menu in the upper right corner > **Credentials**), then **Create API Key**. Copy it right away: it cannot be displayed again.
-- **Client ID**: your Sweego client identifier (also called Client UUID).
+- **Client ID**: your Sweego client identifier (also called Client UUID). You can find it in the Sweego web app, under **Settings > My account**.
 
 The credential test calls `GET /clients/{clientId}/domains`.
 

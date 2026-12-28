@@ -38,7 +38,8 @@ export class SweegoApi implements ICredentialType {
 			type: 'string',
 			default: '',
 			required: true,
-			description: 'Your Sweego client identifier (also called Client UUID)',
+			description:
+				'Your Sweego client identifier (also called Client UUID). You can find it in the Sweego web app, under Settings > My account.',
 		},
 	];
 
